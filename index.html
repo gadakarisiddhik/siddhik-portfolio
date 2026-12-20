@@ -91,7 +91,10 @@ img,svg{display:block;}
   position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:center;
   padding:120px 32px 60px;overflow:hidden;
 }
-#bg-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0;opacity:.55;}
+.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;opacity:.42;filter:grayscale(1) contrast(1.08);pointer-events:none;}
+#bg-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:1;opacity:.28;pointer-events:none;}
+.hero-grid{isolation:isolate;}
+@media (max-width:860px){.hero-video{opacity:.28;}}
 .hero-grid{
   position:relative;z-index:2;max-width:var(--maxw);margin:0 auto;width:100%;
   display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;
@@ -277,8 +280,6 @@ img,svg{display:block;}
 </head>
 <body>
 
-<canvas id="bg-canvas"></canvas>
-
 <nav id="navbar">
   <div class="nav-inner">
     <a href="#home" class="nav-logo">SG<span class="dot">.</span></a>
@@ -296,6 +297,10 @@ img,svg{display:block;}
 </nav>
 
 <header id="home" class="hero">
+  <video class="hero-video" autoplay muted loop playsinline preload="metadata" aria-hidden="true">
+    <source src="/hero_animation_video/hero-network-bg.mp4" type="video/mp4">
+  </video>
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
   <div class="hero-grid">
     <div class="hero-copy">
       <p class="eyebrow">// AI ENGINEER</p>
@@ -528,6 +533,8 @@ img,svg{display:block;}
 <script>
 (function(){
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const heroVideo = document.querySelector('.hero-video');
+  if (heroVideo && reduceMotion) heroVideo.pause();
 
   /* ---------- NAV ---------- */
   const navbar = document.getElementById('navbar');
