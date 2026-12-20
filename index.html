@@ -126,49 +126,24 @@ img,svg{display:block;}
 
 /* --- 3D chip signature --- */
 .hero-chip{display:flex;flex-direction:column;align-items:center;gap:18px;position:relative;z-index:2;}
-.chip-stage{width:100%;max-width:280px;aspect-ratio:1/1;perspective:900px;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;}
-.chip-stage.grabbing{cursor:grabbing;}
-.chip{
-  position:relative;width:180px;height:36px;margin:calc(50% - 18px) auto 0;
-  transform-style:preserve-3d;transform:rotateX(-20deg) rotateY(35deg);
-}
-.chip .face{position:absolute;border:1px solid var(--copper);}
-.face.top,.face.bottom{width:180px;height:180px;left:0;top:-72px;
-  background:
-    linear-gradient(135deg, var(--panel) 0%, #0e1a15 100%);
-  background-size:100% 100%;
-}
-.face.top{transform:rotateX(90deg) translateZ(18px);}
-.face.bottom{transform:rotateX(-90deg) translateZ(18px);background:#0a1310;}
-.face.front,.face.back{width:180px;height:36px;left:0;top:0;
-  background:linear-gradient(180deg,#16281f,#0d1a14);}
-.face.front{transform:translateZ(90px);}
-.face.back{transform:rotateY(180deg) translateZ(90px);}
-.face.left,.face.right{width:180px;height:36px;left:0;top:0;
-  background:linear-gradient(180deg,#152619,#0d1a14);}
-.face.left{transform:rotateY(-90deg) translateZ(90px);}
-.face.right{transform:rotateY(90deg) translateZ(90px);}
-.chip-grid{
-  position:absolute;inset:14px;
-  background-image:linear-gradient(var(--panel-border) 1px, transparent 1px),
-    linear-gradient(90deg, var(--panel-border) 1px, transparent 1px);
-  background-size:20px 20px;opacity:.6;
-}
-.chip-label{
-  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
-  font-family:var(--font-mono);font-size:.7rem;letter-spacing:.08em;color:var(--copper-bright);
-  text-align:center;line-height:1.5;
-}
-.chip-label b{display:block;color:var(--silk);font-size:.85rem;letter-spacing:.03em;}
-.chip-led{
-  position:absolute;top:16px;right:16px;width:8px;height:8px;border-radius:50%;
-  background:var(--signal);box-shadow:0 0 10px 2px var(--signal-dim);
-  animation:blink 2.4s ease-in-out infinite;
-}
-.chip-pins{position:absolute;inset:0;}
-.pin{position:absolute;width:14px;height:3px;background:var(--copper-bright);}
-@keyframes blink{0%,100%{opacity:1;}50%{opacity:.25;}}
-.chip-caption{font-family:var(--font-mono);font-size:.72rem;color:var(--muted);letter-spacing:.08em;text-align:center;}
+.orbit-stage{width:min(100%,440px);aspect-ratio:1/1;perspective:1100px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;position:relative;display:grid;place-items:center;}
+.orbit-stage::before{content:"";position:absolute;width:72%;height:72%;border-radius:50%;background:radial-gradient(circle,rgba(111,231,192,.12),rgba(201,131,74,.07) 42%,transparent 70%);filter:blur(16px);}
+.orbit-stage.grabbing{cursor:grabbing;}
+.orbit-object{position:relative;width:250px;height:250px;transform-style:preserve-3d;will-change:transform;}
+.orbit-core{position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px;border-radius:50%;transform-style:preserve-3d;background:radial-gradient(circle at 32% 28%,#eafff7 0 3%,#6fe7c0 9%,#1d8067 32%,#102b25 68%,#07100d 100%);box-shadow:0 0 24px rgba(111,231,192,.55),0 0 75px rgba(111,231,192,.2),inset -12px -12px 25px rgba(0,0,0,.7);border:1px solid rgba(166,255,225,.65);}
+.orbit-core::before,.orbit-core::after{content:"";position:absolute;inset:8px;border-radius:50%;border:1px solid rgba(227,164,103,.7);transform:translateZ(12px);}
+.orbit-core::after{inset:17px;border-color:rgba(238,241,234,.35);transform:translateZ(-12px);}
+.orbit-ring{position:absolute;left:50%;top:50%;width:220px;height:220px;margin:-110px;border:1px solid rgba(111,231,192,.72);border-radius:50%;transform-style:preserve-3d;box-shadow:0 0 12px rgba(111,231,192,.13),inset 0 0 12px rgba(111,231,192,.08);}
+.orbit-ring::before{content:"";position:absolute;inset:8px;border:1px dashed rgba(227,164,103,.5);border-radius:50%;}
+.orbit-ring.ring-one{transform:rotateX(72deg) rotateY(18deg) scaleY(.72);border-color:rgba(227,164,103,.9);}
+.orbit-ring.ring-two{width:190px;height:190px;margin:-95px;border-color:rgba(111,231,192,.85);transform:rotateY(68deg) rotateZ(22deg) scaleX(.76);}
+.orbit-ring.ring-three{width:245px;height:245px;margin:-122.5px;border-color:rgba(238,241,234,.38);transform:rotateX(28deg) rotateZ(-58deg) scaleY(.8);}
+.orbit-node{position:absolute;width:12px;height:12px;border-radius:50%;background:#e3a467;box-shadow:0 0 16px 4px rgba(227,164,103,.55);top:50%;left:-6px;transform:translateZ(1px);}
+.ring-two .orbit-node{background:#6fe7c0;box-shadow:0 0 16px 4px rgba(111,231,192,.55);left:auto;right:-6px;top:28%;}
+.orbit-dots{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 50% 4%,#eef1ea 0 2px,transparent 3px),radial-gradient(circle at 96% 54%,#6fe7c0 0 2px,transparent 3px),radial-gradient(circle at 22% 88%,#e3a467 0 2px,transparent 3px);transform:translateZ(28px);}
+.orbit-caption{font-family:var(--font-mono);font-size:.72rem;color:var(--muted);letter-spacing:.08em;text-align:center;}
+.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;opacity:.32;filter:grayscale(1) contrast(1.12);pointer-events:none;}
+.hero-video-shade{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(11,19,16,.78),rgba(11,19,16,.4) 55%,rgba(11,19,16,.66)),linear-gradient(0deg,var(--bg),transparent 35%,rgba(11,19,16,.35));}
 
 .scroll-cue{
   position:absolute;bottom:34px;left:50%;transform:translateX(-50%);z-index:2;
@@ -322,6 +297,8 @@ img,svg{display:block;}
 </nav>
 
 <header id="home" class="hero">
+  <video class="hero-video" autoplay muted loop playsinline preload="metadata" aria-hidden="true"><source src="/hero-bg.mp4" type="video/mp4"></video>
+  <div class="hero-video-shade" aria-hidden="true"></div>
   <div class="hero-grid">
     <div class="hero-copy">
       <p class="eyebrow">// AI ENGINEER</p>
@@ -346,21 +323,16 @@ img,svg{display:block;}
     </div>
 
     <div class="hero-chip">
-      <div class="chip-stage" id="chip-stage">
-        <div class="chip" id="chip">
-          <div class="face top">
-            <div class="chip-grid"></div>
-            <div class="chip-label"><b>SG-01</b>AI · ML · WEB</div>
-            <div class="chip-led"></div>
-          </div>
-          <div class="face bottom"></div>
-          <div class="face front"></div>
-          <div class="face back"></div>
-          <div class="face left"></div>
-          <div class="face right"></div>
+      <div class="orbit-stage" id="orbit-stage" role="img" aria-label="Interactive abstract 3D orbital sculpture. Drag to rotate and flip.">
+        <div class="orbit-object" id="orbit-object">
+          <div class="orbit-core"></div>
+          <div class="orbit-ring ring-one"><span class="orbit-node"></span></div>
+          <div class="orbit-ring ring-two"><span class="orbit-node"></span></div>
+          <div class="orbit-ring ring-three"></div>
+          <div class="orbit-dots"></div>
         </div>
       </div>
-      <p class="chip-caption">// drag to rotate — compiling since 2022</p>
+      <p class="orbit-caption">// drag to rotate · explore every angle</p>
     </div>
   </div>
 
@@ -585,61 +557,42 @@ img,svg{display:block;}
     revealEls.forEach(el => el.classList.add('in-view'));
   }
 
-  /* ---------- 3D CHIP ---------- */
-  /* Drag with mouse/touch to spin it either way (full 360° both directions).
-     Let go and it keeps coasting, then settles into a slow auto-spin in the
-     direction you last pushed it. Ignores "reduce motion" on purpose. */
-  const chip = document.getElementById('chip');
-  const stage = document.getElementById('chip-stage');
-  if (chip && stage) {
-    const AUTO = 36;            // deg/sec auto-spin (one turn per 10s)
-    const REST_PITCH = -20;
-    let yaw = 35, pitch = REST_PITCH, vel = AUTO, dir = 1;
-    let dragging = false, lastX = 0, lastY = 0, lastT = 0, prev = null;
-
-    stage.addEventListener('pointerdown', (e) => {
-      dragging = true; vel = 0;
-      lastX = e.clientX; lastY = e.clientY; lastT = performance.now();
-      stage.setPointerCapture(e.pointerId);
-      stage.classList.add('grabbing');
+  /* ---------- INTERACTIVE 3D ORBITAL OBJECT ---------- */
+  const orbitObject = document.getElementById('orbit-object');
+  const orbitStage = document.getElementById('orbit-stage');
+  if (orbitObject && orbitStage) {
+    const AUTO = 10;
+    let yaw = 28, pitch = -18, velocity = AUTO, direction = 1;
+    let dragging = false, lastX = 0, lastY = 0, lastT = 0, previous = null;
+    orbitStage.addEventListener('pointerdown', (event) => {
+      dragging = true; velocity = 0; lastX = event.clientX; lastY = event.clientY; lastT = performance.now();
+      orbitStage.setPointerCapture(event.pointerId); orbitStage.classList.add('grabbing');
     });
-    stage.addEventListener('pointermove', (e) => {
+    orbitStage.addEventListener('pointermove', (event) => {
       if (!dragging) return;
-      const now = performance.now();
-      const dt = Math.max((now - lastT) / 1000, 0.008);
-      const dx = e.clientX - lastX, dy = e.clientY - lastY;
-      yaw += dx * 0.6;
-      pitch = Math.max(-80, Math.min(80, pitch - dy * 0.4));
-      vel = vel * 0.4 + (dx * 0.6 / dt) * 0.6;
-      lastX = e.clientX; lastY = e.clientY; lastT = now;
+      const now = performance.now(); const dt = Math.max((now - lastT) / 1000, 0.008);
+      const dx = event.clientX - lastX; const dy = event.clientY - lastY;
+      yaw += dx * 0.62; pitch -= dy * 0.62;
+      velocity = velocity * 0.35 + (dx * 0.62 / dt) * 0.65;
+      lastX = event.clientX; lastY = event.clientY; lastT = now;
     });
     function release() {
-      if (!dragging) return;
-      dragging = false;
-      stage.classList.remove('grabbing');
-      if (Math.abs(vel) > 20) dir = vel > 0 ? 1 : -1;   // keep spinning the way you flicked it
-      vel = Math.max(-900, Math.min(900, vel));
+      if (!dragging) return; dragging = false; orbitStage.classList.remove('grabbing');
+      if (Math.abs(velocity) > 12) direction = velocity > 0 ? 1 : -1;
+      velocity = Math.max(-720, Math.min(720, velocity));
     }
-    stage.addEventListener('pointerup', release);
-    stage.addEventListener('pointercancel', release);
-
-    function frame(now) {
-      if (prev === null) prev = now;
-      const dt = Math.min((now - prev) / 1000, 0.05);
-      prev = now;
-      if (dragging) {
-        if (performance.now() - lastT > 80) vel = 0;     // held still
-      } else {
-        vel += (dir * AUTO - vel) * Math.min(1, dt * 2.2);   // glide back to auto-spin
-        yaw += vel * dt;
-        pitch += (REST_PITCH - pitch) * Math.min(1, dt * 2);
-      }
-      chip.style.transform = `rotateX(${pitch}deg) rotateY(${yaw}deg)`;
-      requestAnimationFrame(frame);
+    orbitStage.addEventListener('pointerup', release);
+    orbitStage.addEventListener('pointercancel', release);
+    orbitStage.addEventListener('lostpointercapture', release);
+    function animate(now) {
+      if (previous === null) previous = now;
+      const delta = Math.min((now - previous) / 1000, 0.05); previous = now;
+      if (!dragging) { velocity += (direction * AUTO - velocity) * Math.min(1, delta * 1.5); yaw += velocity * delta; }
+      orbitObject.style.transform = 'rotateX(' + pitch + 'deg) rotateY(' + yaw + 'deg)';
+      requestAnimationFrame(animate);
     }
-    requestAnimationFrame(frame);
+    requestAnimationFrame(animate);
   }
-
   /* ---------- PROJECT CARD TILT ---------- */
   document.querySelectorAll('.project-card').forEach(card => {
     if (reduceMotion) return;
