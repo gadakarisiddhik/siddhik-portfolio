@@ -126,7 +126,8 @@ img,svg{display:block;}
 
 /* --- 3D chip signature --- */
 .hero-chip{display:flex;flex-direction:column;align-items:center;gap:18px;position:relative;z-index:2;}
-.chip-stage{width:100%;max-width:280px;aspect-ratio:1/1;perspective:900px;}
+.chip-stage{width:100%;max-width:280px;aspect-ratio:1/1;perspective:900px;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;}
+.chip-stage.grabbing{cursor:grabbing;}
 .chip{
   position:relative;width:180px;height:36px;margin:calc(50% - 18px) auto 0;
   transform-style:preserve-3d;transform:rotateX(-20deg) rotateY(35deg);
@@ -359,7 +360,7 @@ img,svg{display:block;}
           <div class="face right"></div>
         </div>
       </div>
-      <p class="chip-caption">// live build — compiling since 2022</p>
+      <p class="chip-caption">// drag to rotate — compiling since 2022</p>
     </div>
   </div>
 
@@ -585,28 +586,58 @@ img,svg{display:block;}
   }
 
   /* ---------- 3D CHIP ---------- */
-  /* Always does a full 360° spin around the Y axis (one turn every 10s).
-     It intentionally ignores the OS "reduce motion" setting, because that
-     setting is the usual reason a spin looks frozen on some devices. */
+  /* Drag with mouse/touch to spin it either way (full 360° both directions).
+     Let go and it keeps coasting, then settles into a slow auto-spin in the
+     direction you last pushed it. Ignores "reduce motion" on purpose. */
   const chip = document.getElementById('chip');
   const stage = document.getElementById('chip-stage');
   if (chip && stage) {
-    const SPIN_SECONDS = 10;
-    let mx = 0, my = 0, start = null;
-    stage.addEventListener('mousemove', (e) => {
-      const r = stage.getBoundingClientRect();
-      mx = ((e.clientX - r.left) / r.width - 0.5) * 2;
-      my = ((e.clientY - r.top) / r.height - 0.5) * 2;
+    const AUTO = 36;            // deg/sec auto-spin (one turn per 10s)
+    const REST_PITCH = -20;
+    let yaw = 35, pitch = REST_PITCH, vel = AUTO, dir = 1;
+    let dragging = false, lastX = 0, lastY = 0, lastT = 0, prev = null;
+
+    stage.addEventListener('pointerdown', (e) => {
+      dragging = true; vel = 0;
+      lastX = e.clientX; lastY = e.clientY; lastT = performance.now();
+      stage.setPointerCapture(e.pointerId);
+      stage.classList.add('grabbing');
     });
-    stage.addEventListener('mouseleave', () => { mx = 0; my = 0; });
-    function spin(now) {
-      if (start === null) start = now;
-      const ry = (((now - start) / 1000) / SPIN_SECONDS) * 360 % 360;
-      const tiltX = -20 + my * -12;
-      chip.style.transform = `rotateX(${tiltX}deg) rotateY(${ry + mx * 18}deg)`;
-      requestAnimationFrame(spin);
+    stage.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      const now = performance.now();
+      const dt = Math.max((now - lastT) / 1000, 0.008);
+      const dx = e.clientX - lastX, dy = e.clientY - lastY;
+      yaw += dx * 0.6;
+      pitch = Math.max(-80, Math.min(80, pitch - dy * 0.4));
+      vel = vel * 0.4 + (dx * 0.6 / dt) * 0.6;
+      lastX = e.clientX; lastY = e.clientY; lastT = now;
+    });
+    function release() {
+      if (!dragging) return;
+      dragging = false;
+      stage.classList.remove('grabbing');
+      if (Math.abs(vel) > 20) dir = vel > 0 ? 1 : -1;   // keep spinning the way you flicked it
+      vel = Math.max(-900, Math.min(900, vel));
     }
-    requestAnimationFrame(spin);
+    stage.addEventListener('pointerup', release);
+    stage.addEventListener('pointercancel', release);
+
+    function frame(now) {
+      if (prev === null) prev = now;
+      const dt = Math.min((now - prev) / 1000, 0.05);
+      prev = now;
+      if (dragging) {
+        if (performance.now() - lastT > 80) vel = 0;     // held still
+      } else {
+        vel += (dir * AUTO - vel) * Math.min(1, dt * 2.2);   // glide back to auto-spin
+        yaw += vel * dt;
+        pitch += (REST_PITCH - pitch) * Math.min(1, dt * 2);
+      }
+      chip.style.transform = `rotateX(${pitch}deg) rotateY(${yaw}deg)`;
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
   }
 
   /* ---------- PROJECT CARD TILT ---------- */
