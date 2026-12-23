@@ -1,0 +1,24 @@
+/* Forest, marigold and rani pink. The gold is always the machine's answer: the fitted sheet, the band, the closing page. */
+:root {
+  --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --bar-clear: 112px;
+  --text-sm: 0.9375rem; --text-md: 1.0625rem; --text-lg: clamp(1.125rem, 0.5vw + 1rem, 1.4375rem);
+  --text-card: clamp(1.375rem, 1.7vw, 1.75rem); --text-statement: clamp(1.875rem, 4.5vw, 4.75rem);
+  --text-section: clamp(2.75rem, 7vw, 7.25rem); --text-hero: clamp(3.125rem, 8.9vw, 10rem); --text-row: clamp(1.875rem, 5.6vw, 5.75rem);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in-out: cubic-bezier(0.76, 0, 0.24, 1);
+  --dur-micro: 160ms; --dur-short: 320ms; --dur-long: 760ms;
+  --container: 1680px; --gutter: clamp(20px, 2.9vw, 56px); --section-gap: clamp(104px, 13vw, 208px);
+  --radius-pill: 999px; --radius-card: 22px; --radius-petal: 38%; --rule-hair: 1px;
+  --z-behind: 0; --z-content: 1; --z-raised: 5; --z-bar: 300; --z-cursor: 400;
+
+  --color-forest: oklch(32.5% 0.048 172); --color-forest-2: oklch(37.5% 0.052 171); --color-forest-3: oklch(26% 0.04 173); --color-moss: oklch(46% 0.075 168);
+  --color-pale: oklch(93.5% 0.012 160); --color-pale-2: oklch(88% 0.022 160); --color-mist: oklch(80% 0.028 162);
+  --color-gold: oklch(79.5% 0.168 72); --color-rani: oklch(63.5% 0.21 6); --color-ink: oklch(19% 0.03 174);
+  --color-line-dark: oklch(93.5% 0.012 160 / 0.24); --color-line-light: oklch(19% 0.03 174 / 0.28);
+  --color-home: oklch(37.5% 0.052 171 / 0.42); --color-scrim: oklch(19% 0.03 174 / 0.72); --color-shade: oklch(19% 0.03 174 / 0.3);
+
+  --color-paper: var(--color-forest); --color-text: var(--color-pale); --color-soft: var(--color-mist); --color-line: var(--color-line-dark); --color-voice: var(--color-gold);
+  --color-accent: var(--color-gold); --color-focus: var(--color-gold);
+  --font-display: "Host Grotesk", ui-sans-serif, system-ui, sans-serif; --font-body: var(--font-display); --font-voice: "Bodoni Moda", "Bodoni 72", Didot, serif;
+}
+.on-pale { --color-paper: var(--color-pale); --color-text: var(--color-ink); --color-soft: var(--color-forest-2); --color-line: var(--color-line-light); --color-voice: var(--color-moss); --color-focus: var(--color-forest); }
+.on-gold { --color-paper: var(--color-gold); --color-text: var(--color-ink); --color-soft: var(--color-ink); --color-line: var(--color-line-light); --color-voice: var(--color-ink); --color-focus: var(--color-ink); }
